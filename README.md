@@ -6,4 +6,4 @@
 
 검사는 저장소 루트에서 `python3 -I .github/check.py`와 `node .github/test.mjs`로 실행합니다.
 
-[후원 안내](https://feboriq.github.io/#support)는 앱의 ‘♡ 개발자 응원하기’ 위치와 선택형 일회성 Google Play 결제 방법을 설명합니다. 웹사이트에서는 결제 정보를 받지 않습니다. 앱의 후원 진입 위치나 공통 문구가 바뀌면 안내와 링크 검사도 함께 확인합니다.
+[후원 안내](https://feboriq.github.io/#support)는 [Fairy 통합 후원 양식](https://fairy.hada.io/@feboriq#support)으로 연결됩니다. 앱에서는 ‘♡ 개발자 응원하기’로 Google Play 일회성 결제를 이용합니다. 공식 홈페이지에서는 결제 정보를 받지 않습니다. 앱의 후원 진입 위치나 공통 문구가 바뀌면 안내와 링크 검사도 함께 확인합니다.
