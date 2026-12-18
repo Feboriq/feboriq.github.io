@@ -17,3 +17,12 @@ for path in ('index.html','apps/index.html'):
             assert f'id="{anchor}"' in file.read_text()
 assert 'id="featured"' in Path('index.html').read_text()
 assert 'id="catalog"' in Path('apps/index.html').read_text()
+
+home = Path('index.html').read_text()
+assert 'href="#support"' in home and 'href="/#support"' in Path('apps/index.html').read_text()
+assert home.count('id="support"') == 1
+support = home.split('id="support"', 1)[1].split('</section>', 1)[0]
+for phrase in ('광고 없이, 오래도록.', '페보리큐의 모든 앱은 무료로 이용할 수 있습니다.',
+               '보내주신 후원은 새로운 앱을 만들고 기존 앱을 개선하는 데 소중히 사용됩니다.',
+               '♡ 개발자 응원하기', 'Google Play', '선택 사항', '한 번 결제'):
+    assert phrase in support, phrase

@@ -108,3 +108,14 @@ h1{font-size:clamp(30px,9vw,53px);margin:18px 0 14px}.actions{margin-top:22px;fo
 .app img{grid-row:span 2}
 }
 .app .title{font-size:clamp(20px,1.75vw,26px);line-height:1.3;margin:5px 0 10px;letter-spacing:-.045em}
+
+#support{background:linear-gradient(115deg,#fff3de,#ffe6ce);padding-block:clamp(44px,6vw,88px)}
+#support .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+#support h2{margin:22px 0 16px}
+#support p{margin-top:8px;line-height:1.75}
+.guide{background:var(--paper);padding:clamp(20px,3vw,36px);border-radius:20px}
+.guide details{margin:18px 0;padding-block:14px;border-block:1px solid #08295b24}
+.guide summary{cursor:pointer;font-weight:700;color:#a13709}
+.guide small{display:block;color:var(--soft)}
+@media(max-width:720px){#support .wrap{grid-template-columns:1fr;gap:24px}}
+@media(max-width:400px){header.wrap{height:auto;min-height:68px;flex-wrap:wrap;gap:6px;padding-block:10px}nav{gap:10px}}
