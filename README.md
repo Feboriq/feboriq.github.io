@@ -1,5 +1,7 @@
 # [FEBORIQ · 페보리큐](https://feboriq.github.io/)
 
-공식 홈페이지는 이 저장소의 `main` 루트에서 GitHub Pages로 배포합니다. 브랜드 소개와 앱 목록은 [index.html](index.html)에서 관리합니다.
+홈은 대표 앱 세 개와 브랜드 이야기를 보여줍니다. [전체 앱](https://feboriq.github.io/apps/)에서 [게임](https://feboriq.github.io/apps/#game)과 [유틸리티](https://feboriq.github.io/apps/#utility)를 분류합니다.
 
-앱별 소개, 개인정보처리방침, 이용약관, 이미지의 원본은 [document](https://github.com/Feboriq/document)에 있습니다. 기존 주소 `/document/<app>/`를 유지하세요. 홈페이지 본문은 두 저장소 간 자동 동기화되지 않습니다.
+[document](https://github.com/Feboriq/document)의 앱별 card.json을 검토 후 병합하면 Pages가 /document/apps.json을 생성합니다. 홈과 목록은 방문할 때 같은 데이터를 읽습니다. 별도 홈페이지 커밋 없이 새 앱이 표시됩니다. 신규·업데이트 배지와 출시 여부는 검토한 공개 정보만 반영합니다. 스크립트나 데이터 로딩이 차단되면 [문서 목록](https://feboriq.github.io/document/)을 이용할 수 있습니다.
+
+검사는 저장소 루트에서 `python3 -I .github/check.py`와 `node .github/test.mjs`로 실행합니다.
