@@ -1,65 +1,46 @@
-<p align="center">
-  <a href="https://feboriq.github.io/"><img src="https://feboriq.github.io/document/common/flame.png" width="176" alt="페보리큐 공식 홈페이지"></a>
-</p>
+# FEBORIQ 공식 홈페이지
 
-# FEBORIQ · 페보리큐
+[**feboriq.github.io**](https://feboriq.github.io/)는 페보리큐의 시작과 개발 방향을 소개하고, 방문자가 앱별 소개와 정책 문서를 찾아볼 수 있도록 만든 웹사이트입니다.
 
-**2월에 태어난 한 개발자가, 좋아하는 것들을 만들기 시작했습니다.**
+이 저장소에서 홈페이지의 화면 구성, 디자인, 탐색 기능을 관리합니다. HTML, CSS, JavaScript로 구성된 정적 사이트이며 GitHub Pages에서 별도 빌드 과정 없이 배포합니다.
 
-혼자서도 한 판 즐길 수 있는 장기, 차에 타면 알아서 내비게이션을 열어 주는 도구. 페보리큐는 제가 직접 쓰고 싶은 안드로이드 게임과 생활 도구를 만드는 개인 개발 브랜드입니다. 모든 앱을 광고 없이 무료로 이용할 수 있습니다.
+## 페이지 구성
 
-[공식 홈페이지](https://feboriq.github.io/) · [이름에 담긴 이야기](https://feboriq.github.io/#story) · [전체 앱 보기](https://feboriq.github.io/apps/) · [페보리큐 응원하기](https://fairy.hada.io/@feboriq#support)
+| 페이지 | 역할 | 소스 |
+| --- | --- | --- |
+| [홈](https://feboriq.github.io/) | 브랜드 이야기와 대표 앱을 보여주고 후원 및 문의 경로를 안내합니다. | [index.html](index.html) |
+| [전체 앱](https://feboriq.github.io/apps/) | 공개 목록을 게임과 생활 도구로 나누어 보여줍니다. 분류를 선택하면 주소에도 반영되어 같은 화면을 공유할 수 있습니다. | [apps/index.html](apps/index.html) |
 
-## 페보리큐가 만든 앱
+두 페이지는 [site.css](site.css)의 반응형 레이아웃과 [catalog.js](catalog.js)의 목록 표시 기능을 공유합니다.
 
-| 아이콘 | 앱 | 주요 기능 |
-|:---:|---|---|
-| <img src="https://feboriq.github.io/document/chess/icon.png" width="48" alt=""> | [체스](https://feboriq.github.io/document/chess/intro/) | 로봇 기물로 컴퓨터와 대국하며 오프닝을 연습하고 급수에 도전하세요. |
-| <img src="https://feboriq.github.io/document/fivemok/icon.png" width="48" alt=""> | [5mok · 오목](https://feboriq.github.io/document/fivemok/intro/) | 상대 급수와 제한 시간을 정하고 15×15 바둑판에서 정확히 다섯 돌을 이으세요. |
-| <img src="https://feboriq.github.io/document/janggi/icon.png" width="48" alt=""> | [장기](https://feboriq.github.io/document/janggi/intro/) | 마와 상을 놓는 네 가지 차림 중 하나를 고르고 초를 맡아 한과 겨루세요. |
-| <img src="https://feboriq.github.io/document/slotdefense/icon.png" width="48" alt=""> | [텍스트 전선 2013](https://feboriq.github.io/document/slotdefense/intro/) | 3분 동안 여덟 칸의 전선을 지키세요. 교체할 부대와 투입 시점이 승부를 가릅니다. |
-| <img src="https://feboriq.github.io/document/autorun/icon.png" width="48" alt=""> | [AutoRun](https://feboriq.github.io/document/autorun/intro/) | 차량 블루투스가 연결되거나 충전이 시작되면 원하는 앱이 자동으로 열리도록 설정하세요. |
+## 홈페이지와 문서 저장소의 역할
 
-[게임 모아보기](https://feboriq.github.io/apps/#game) · [생활 도구 모아보기](https://feboriq.github.io/apps/#utility) · [앱별 개인정보처리방침과 이용약관](https://feboriq.github.io/document/)
+앱 이름, 설명, 아이콘과 정책 문서는 [Feboriq/document](https://github.com/Feboriq/document)에서 관리합니다. 문서 사이트를 배포하면 앱별 `card.json`을 모아 [공개 목록](https://feboriq.github.io/document/apps.json)을 생성합니다.
 
-## 광고 없이, 오래도록.
+방문자가 페이지를 열면 브라우저가 이 목록을 읽습니다. 홈에는 `featured` 순서에 따라 최대 세 개를 표시하고, 전체 앱 페이지에는 선택한 분류에 맞는 항목을 표시합니다. **앱을 추가하거나 설명을 바꿀 때는 문서 저장소만 갱신하면 됩니다.** 홈페이지나 README에 같은 내용을 다시 작성할 필요가 없습니다.
 
-보내주신 후원은 새로운 앱을 만들고 기존 앱을 개선하는 데 소중히 사용됩니다. 후원은 선택 사항이며, 후원 여부에 따른 기능 차이나 별도 혜택은 없습니다.
+목록이 표시되지 않으면 먼저 `/document/apps.json`의 응답과 경로의 대소문자를 확인하세요. JavaScript가 꺼져 있거나 데이터를 불러오지 못해도 두 페이지에서 [문서 목록](https://feboriq.github.io/document/)으로 이동할 수 있습니다.
 
-- **웹에서** [Fairy 후원 페이지](https://fairy.hada.io/@feboriq#support)로 보내주신 후원은 페보리큐 전체 앱 개발에 쓰입니다.
-- **앱에서** 후원 기능을 지원하는 버전에서 ‘♡ 개발자 응원하기’를 누르면 Google Play에서 선택한 금액만 한 번 결제됩니다. [앱별 후원 버튼 위치 보기](https://feboriq.github.io/#support)
+## 로컬 미리보기
 
-## 문의와 제안
+저장소 루트에서 다음 명령을 실행하고 브라우저에서 `http://127.0.0.1:8000/`을 엽니다.
 
-사용 중 불편한 점이나 다음에 만나고 싶은 기능을 [kjuns1@naver.com](mailto:kjuns1@naver.com)으로 보내 주세요. 오류를 알려 주실 때는 앱 이름과 버전, Android 버전, 문제가 발생한 순서를 함께 적어 주시면 재현에 도움이 됩니다.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
----
+이 저장소만 실행하면 별도 사이트가 제공하는 `/document/` 경로가 없어 이미지와 앱 목록이 표시되지 않습니다. 전체 화면을 확인하려면 같은 서버의 `/document/` 경로에서 문서 사이트의 배포 결과물도 제공해야 합니다.
 
-<details>
-<summary><strong>홈페이지 구조와 유지보수</strong></summary>
+## 검증과 배포
 
-이 저장소는 GitHub Pages에 배포되는 [공식 홈페이지](https://feboriq.github.io/)의 소스입니다.
-
-| 파일 | 역할 |
-|---|---|
-| [index.html](index.html) | 브랜드 소개, 대표 앱, 후원 및 문의 |
-| [apps/index.html](apps/index.html) | 전체 앱 목록과 분류 필터 |
-| [catalog.js](catalog.js) | 공개 앱 정보 읽기, 대표 앱 선정과 목록 정렬 |
-| [site.css](site.css) | 홈과 앱 목록의 반응형 스타일 |
-
-### 앱 정보 갱신
-
-1. [앱 문서 저장소](https://github.com/Feboriq/document)에서 앱별 `card.json`, `icon.png`, `intro/`, `policy/`를 함께 검토합니다. 스토어 공개를 확인한 앱에만 Google Play 링크를 설정합니다.
-2. 변경 사항을 병합하고 문서 사이트 배포가 끝나면 [공개 앱 목록](https://feboriq.github.io/document/apps.json)에 반영됩니다. 홈과 전체 앱 페이지는 이 목록을 읽어 표시합니다. 홈에는 `featured` 순서에 따라 최대 세 개가 표시됩니다.
-3. 공개 페이지에서 아이콘과 소개·정책 링크를 확인합니다. 이 README의 표는 별도로 관리하므로 앱을 추가하거나 이름과 설명을 바꾸면 함께 갱신합니다.
-
-### 변경 사항 검사
-
-저장소 루트에서 다음 명령으로 홈페이지 링크와 후원 문구, 앱 분류와 정렬을 검사합니다.
+변경 사항을 제출하기 전에 저장소 루트에서 두 검사를 실행합니다.
 
 ```sh
 python3 -I .github/check.py
 node .github/test.mjs
 ```
 
-</details>
+- [페이지 검사](.github/check.py)는 내부 링크와 이동 대상, 후원 안내 및 연결 주소를 확인합니다.
+- [목록 테스트](.github/test.mjs)는 대표 항목 선정, 분류와 정렬, 아이콘 및 문서 경로 생성을 확인합니다.
+
+[GitHub Actions](.github/workflows/home.yml)에서도 두 검사를 실행합니다. 검토를 거쳐 `main`에 병합하면 GitHub Pages가 저장소 루트의 파일을 배포합니다. 배포 후 홈과 전체 앱 페이지에서 모바일 레이아웃, 분류 전환, 문서 링크를 확인합니다.
