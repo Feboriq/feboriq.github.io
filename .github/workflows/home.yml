@@ -8,7 +8,6 @@ permissions:
   contents: read
 jobs:
   links:
-    if: github.event_name == 'pull_request'
     name: Homepage links
     runs-on: ubuntu-latest
     steps:
