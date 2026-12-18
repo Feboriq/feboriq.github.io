@@ -1,0 +1,37 @@
+name: Check homepage
+on:
+  pull_request:
+    branches: [main]
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions:
+  contents: read
+jobs:
+  links:
+    if: github.event_name == 'pull_request'
+    name: Homepage links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import re
+          home = Path('index.html').read_text()
+          assert '페보리큐' in home and 'href="/"' in home
+          for app in ['chess','fivemok','janggi','slotdefense','autorun']:
+              for path in ['intro/','policy/','policy/terms/','icon.png']:
+                  assert f'"/document/{app}/{path}"' in home
+          for url in re.findall(r'(?:href|src)="([^"]+)"', home):
+              assert url == '/' or url.startswith(('#','mailto:','/document/'))
+          PY
+  approval:
+    if: github.event_name == 'pull_request_review'
+    name: Verify App review
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          APPROVED: ${{ github.event.review.user.login == 'junsung-bot[bot]' && github.event.review.state == 'approved' && github.event.review.commit_id == github.event.pull_request.head.sha }}
+        run: test "$APPROVED" = true
