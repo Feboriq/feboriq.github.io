@@ -116,6 +116,8 @@ h1{font-size:clamp(30px,9vw,53px);margin:18px 0 14px}.actions{margin-top:22px;fo
 .guide{background:var(--paper);padding:clamp(20px,3vw,36px);border-radius:20px}
 .guide details{margin:18px 0;padding-block:14px;border-block:1px solid #08295b24}
 .guide summary{cursor:pointer;font-weight:700;color:#a13709}
-.guide small{display:block;color:var(--soft)}
+#support .fairy{margin:24px 0 10px;gap:10px;font-weight:700;max-width:100%;font-size:15px}
+#support .fairy svg{flex:none}
+#support small{display:block;color:var(--soft)}
 @media(max-width:720px){#support .wrap{grid-template-columns:1fr;gap:24px}}
 @media(max-width:400px){header.wrap{height:auto;min-height:68px;flex-wrap:wrap;gap:6px;padding-block:10px}nav{gap:10px}}
