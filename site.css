@@ -97,7 +97,7 @@ h1{font-size:clamp(30px,9vw,53px);margin:18px 0 14px}.actions{margin-top:22px;fo
 .legal{align-items:center;row-gap:0}
 .play{color:var(--ink);font-weight:800}
 #notice a{text-decoration:underline}
-@media(max-width:880px) and (min-width:511px){#featured article:last-child{grid-column:1/-1}}
+@media(min-width:511px){#featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){
 .library{padding:36px 0 26px}
 .filters button{padding:10px 14px;font-size:14px}
@@ -114,8 +114,6 @@ h1{font-size:clamp(30px,9vw,53px);margin:18px 0 14px}.actions{margin-top:22px;fo
 #support h2{margin:22px 0 16px}
 #support p{margin-top:8px;line-height:1.75}
 .guide{background:var(--paper);padding:clamp(20px,3vw,36px);border-radius:20px}
-.guide details{margin:18px 0;padding-block:14px;border-block:1px solid #08295b24}
-.guide summary{cursor:pointer;font-weight:700;color:#a13709}
 #support .fairy{margin:24px 0 10px;gap:10px;font-weight:700;max-width:100%;font-size:15px}
 #support .fairy svg{flex:none}
 #support small{display:block;color:var(--soft)}
