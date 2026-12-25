@@ -11,7 +11,10 @@ class Element {
 ctx.document = {createElement: () => new Element()};
 const data = ['chess','fivemok','janggi','slotdefense','autorun','nextapp'].map((id,i) =>
   ({id,kind:i<4?'game':'utility',title:id,featured:[1,0,0,2,3,0][i],badge:i===5?'new':''}));
-assert.deepEqual(ctx.selectApps(data,'featured').map(a=>a.id),['chess','slotdefense','autorun']);
+assert.deepEqual(Array.from(ctx.selectApps(data,'featured'), a=>a.id),['slotdefense','autorun']);
+assert.deepEqual(Array.from(ctx.selectApps([...data].reverse(),'featured'), a=>a.id),['slotdefense','autorun']);
+assert.deepEqual(Array.from(ctx.selectApps(data.slice(0,4),'featured'), a=>a.id),['slotdefense']);
+assert.equal(ctx.selectApps(data,'all').length,data.length);
 assert.equal(ctx.selectApps(data,'utility').length,2);
 assert.equal(ctx.selectApps(data,'game').length,4);
 assert.equal(ctx.selectApps(data,'all')[0].id,'nextapp');

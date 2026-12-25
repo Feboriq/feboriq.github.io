@@ -26,7 +26,7 @@
 
 ## Architecture
 
-홈과 전체 앱 페이지는 같은 [공개 데이터](https://feboriq.github.io/document/apps.json)를 읽습니다. [문서 저장소](https://github.com/Feboriq/document)에서 정보를 갱신하고 배포하면 홈페이지 코드를 수정하지 않아도 두 페이지에 반영됩니다.
+홈에 표시할 두 앱과 순서는 `catalog.js`에서 지정합니다. 홈과 전체 앱 페이지는 같은 [공개 데이터](https://feboriq.github.io/document/apps.json)를 읽습니다. [문서 저장소](https://github.com/Feboriq/document)에서 정보를 갱신하고 배포하면 전체 앱 목록과 홈에 선정된 앱의 정보가 자동으로 갱신됩니다.
 
 ```mermaid
 flowchart LR

@@ -2,7 +2,9 @@
 
 function selectApps(apps, kind) {
   if (kind === 'featured') {
-    return apps.filter(app => app.featured).sort((a,b) => a.featured - b.featured).slice(0,3);
+    return ['slotdefense', 'autorun']
+      .map(id => apps.find(app => app.id === id))
+      .filter(Boolean);
   }
   const priority = {new: 0, updated: 1, '': 2};
   return apps.filter(app => kind === 'all' || app.kind === kind)
